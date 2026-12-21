@@ -875,7 +875,7 @@
         return `
         <div class="project-card glass rounded-2xl overflow-hidden cursor-pointer card-hover animate-fade-in" style="animation-delay:${i*0.1}s" onclick="openModal(${p.id})">
           <div class="relative h-48 bg-gradient-to-br from-${p.color}-500/20 to-${p.color}-900/20 flex items-center justify-center overflow-hidden">
-            ${p.screenshots.length > 0 ? `<img src="${p.screenshots[0].src}" alt="${p.name}" class="w-full h-full object-cover" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='../'+this.src;}">` : `<i class="fa-solid fa-image text-4xl text-slate-600"></i>`}
+            ${p.screenshots.length > 0 ? `<img src="${p.screenshots[0].src}" alt="${p.name}" class="w-full h-full object-cover" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.src;}">` : `<i class="fa-solid fa-image text-4xl text-slate-600"></i>`}
             <div class="project-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center">
               <span class="px-4 py-2 rounded-lg bg-brand-500 text-dark-950 font-bold text-sm"><i class="fa-solid fa-eye mr-2"></i>${currentLang === 'en' ? 'View' : 'Ver'} (${p.screenshots.length} ${currentLang === 'en' ? 'photos' : 'fotos'})</span>
             </div>

@@ -1,97 +1,100 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth dark">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Matías Asaro — Portfolio Fullstack Developer & Analista de Sistemas</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo-shark.jpg">
-  <link rel="shortcut icon" href="assets/logo-shark.jpg">
-  <link rel="apple-touch-icon" href="assets/logo-shark.jpg">
-  <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"','sans-serif'], mono: ['"JetBrains Mono"','monospace'] },
-          colors: {
-            brand: { 50:'#f0fdfa', 100:'#ccfbf1', 400:'#2dd4bf', 500:'#14b8a6', 600:'#0d9488', 900:'#134e4a' },
-            accent: { 500:'#0284c7', 600:'#0369a1' },
-            dark: { 800:'#1e293b', 850:'#151f30', 900:'#0f172a', 950:'#090d16' }
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    ::-webkit-scrollbar { width:8px; height:8px; }
-    ::-webkit-scrollbar-track { background:#0f172a; }
-    ::-webkit-scrollbar-thumb { background:#334155; border-radius:4px; }
-    ::-webkit-scrollbar-thumb:hover { background:#14b8a6; }
-    .glass { background:rgba(30,41,59,0.6); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.06); }
-    .glass:hover { border-color:rgba(20,184,166,0.25); }
-    .gradient-text { background:linear-gradient(135deg,#14b8a6 0%,#0ea5e9 50%,#8b5cf6 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
-    .card-hover { transition:all 0.3s ease; }
-    .card-hover:hover { transform:translateY(-4px); box-shadow:0 20px 40px rgba(0,0,0,0.3); }
-    .modal-overlay { background:rgba(0,0,0,0.8); backdrop-filter:blur(8px); }
-    .filter-btn.active { background:linear-gradient(135deg,#14b8a6,#0ea5e9); color:#fff; }
-    @keyframes fadeInUp { from{opacity:0;transform:translateY(20px);} to{opacity:1;transform:translateY(0);} }
-    .animate-fade-in { animation:fadeInUp 0.5s ease-out forwards; }
-    .project-card { transition:all 0.3s cubic-bezier(0.4,0,0.2,1); }
-    .project-card:hover .project-overlay { opacity:1; }
-    .project-overlay { opacity:0; transition:opacity 0.3s; }
-    .tech-tag { transition:all 0.2s; }
-    .tech-tag:hover { transform:scale(1.05); }
-    .nav-link { position:relative; }
-    .nav-link::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:2px; background:linear-gradient(90deg,#14b8a6,#0ea5e9); transition:width 0.3s; }
-    .nav-link:hover::after { width:100%; }
-    .stat-card { transition:all 0.3s; }
-    .stat-card:hover { transform:scale(1.05); }
-    .screenshot-carousel { scroll-snap-type:x mandatory; }
-    .screenshot-carousel > * { scroll-snap-align:start; }
-    .screenshot-carousel::-webkit-scrollbar { height:6px; }
-    .screenshot-carousel::-webkit-scrollbar-thumb { background:#14b8a6; border-radius:3px; }
-    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace !important; }
-    .pulse-dot { animation:pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.5;} }
-    .typing-cursor::after { content:'_'; animation:blink 1s infinite; }
-    @keyframes blink { 0%,50%{opacity:1;} 51%,100%{opacity:0;} }
-
-    /* Light mode overrides */
-    html:not(.dark) body { background-color: #f8fafc !important; color: #0f172a !important; }
-    html:not(.dark) header { background: rgba(255, 255, 255, 0.9) !important; border-color: #e2e8f0 !important; }
-    html:not(.dark) .glass { background: rgba(255, 255, 255, 0.9) !important; border-color: #cbd5e1 !important; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-    html:not(.dark) .glass:hover { border-color: #14b8a6 !important; }
-    html:not(.dark) section { border-color: #e2e8f0 !important; }
-    html:not(.dark) .bg-dark-900\/60, html:not(.dark) .bg-dark-950 { background-color: #f1f5f9 !important; }
-    html:not(.dark) .text-white, html:not(.dark) .text-slate-100, html:not(.dark) .text-slate-200 { color: #0f172a !important; }
-    html:not(.dark) .text-slate-300 { color: #334155 !important; }
-    html:not(.dark) .text-slate-400 { color: #64748b !important; }
-    html:not(.dark) .bg-slate-800 { background-color: #e2e8f0 !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
-    html:not(.dark) .bg-slate-800:hover { background-color: #cbd5e1 !important; }
-    html:not(.dark) .border-slate-800, html:not(.dark) .border-slate-700 { border-color: #cbd5e1 !important; }
-    html:not(.dark) .modal-overlay { background: rgba(15, 23, 42, 0.6) !important; }
-    html:not(.dark) footer { background-color: #f8fafc !important; border-color: #e2e8f0 !important; }
-
+    :root {
+      --brand-400: #38bdf8;
+      --brand-500: #0ea5e9;
+      --accent-400: #a78bfa;
+      --accent-500: #8b5cf6;
+    }
+    html { scroll-behavior: smooth; }
+    .glass {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .nav-link {
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+      transition: width 0.3s;
+      border-radius: 2px;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .card-hover {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s, border-color 0.4s;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -12px rgba(14, 165, 233, 0.25);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .stat-card { transition: transform 0.4s, box-shadow 0.4s; }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px -8px rgba(14, 165, 233, 0.3); }
+    .project-overlay { transition: opacity 0.4s; }
+    .project-card:hover .project-overlay { opacity: 1; }
+    .project-card:hover .project-overlay .fa-eye { transform: scale(1.15); }
+    .project-overlay .fa-eye { transition: transform 0.3s; }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #8b5cf6 50%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-out both;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screenshot-carousel {
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
+    }
+    .screenshot-carousel::-webkit-scrollbar { height: 6px; }
+    .screenshot-carousel::-webkit-scrollbar-track { background: #0f172a; border-radius: 3px; }
+    .screenshot-carousel::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    .screenshot-carousel::-webkit-scrollbar-thumb:hover { background: #475569; }
+    /* Mobile menu */
+    #mobile-menu a { transition: background 0.2s, color 0.2s; }
+    #mobile-menu a:hover { color: #38bdf8; }
+    @media (max-width: 768px) {
+      .project-overlay .fa-eye { font-size: 0.9rem; }
+    }
     @media print {
-      .no-print { display:none !important; }
-      body { background:#fff !important; color:#0f172a !important; }
-      .glass { background:#fff !important; border:1px solid #cbd5e1 !important; }
+      header, footer, .no-print, #mobile-menu { display: none !important; }
+      body { background: white !important; color: #1e293b !important; }
+      .glass { background: white !important; border: 1px solid #e2e8f0 !important; }
     }
   </style>
+  <link rel="icon" type="image/jpeg" href="assets/favicon.jpg">
 </head>
 <body class="bg-dark-950 text-slate-200 font-sans antialiased selection:bg-brand-500 selection:text-dark-950">
 
   <!-- HEADER -->
-  <header class="sticky top-0 z-50 glass border-b border-slate-800/60 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+  <header class="sticky top-0 z-40 bg-dark-900/85 backdrop-blur-xl border-b border-slate-800 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
       <div class="flex items-center space-x-3">
         <img src="assets/logo-shark.jpg" alt="Logo" class="w-10 h-10 rounded-xl object-cover border border-brand-500/30" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='../assets/logo-shark.jpg';}">
         <div>
           <h1 class="font-bold text-slate-100 text-base leading-tight">Matías Asaro</h1>
-          <p class="text-xs text-brand-400 font-mono">Fullstack Dev · Analista · Tech Lead</p>
+          <p class="text-xs text-brand-400 font-mono">Fullstack Dev · Analista de Sistemas</p>
         </div>
       </div>
       <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
@@ -102,6 +105,17 @@
         <a href="#formacion" data-i18n="nav_formacion" class="nav-link text-slate-300 hover:text-brand-400">Formación</a>
         <a href="#contacto" data-i18n="nav_contacto" class="nav-link text-slate-300 hover:text-brand-400">Contacto</a>
       </nav>
+      <button onclick="toggleMobileMenu()" id="mobile-menu-btn" aria-label="Abrir menú" aria-expanded="false" class="md:hidden w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-brand-400 border border-slate-700 transition-all cursor-pointer">
+        <i id="mobile-menu-icon" class="fa-solid fa-bars text-sm"></i>
+      </button>
+      <div id="mobile-menu" class="hidden absolute top-full left-0 right-0 bg-dark-900 border-b border-slate-800 shadow-2xl p-4 space-y-1 md:hidden z-50">
+        <a href="#inicio" onclick="closeMobileMenu()" data-i18n="nav_inicio" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-brand-400 transition-colors">Inicio</a>
+        <a href="#proyectos" onclick="closeMobileMenu()" data-i18n="nav_proyectos" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-brand-400 transition-colors">Proyectos</a>
+        <a href="#ia-agentes" onclick="closeMobileMenu()" data-i18n="nav_ia" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-brand-400 transition-colors">IA & Agentes</a>
+        <a href="#experiencia" onclick="closeMobileMenu()" data-i18n="nav_experiencia" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-brand-400 transition-colors">Experiencia</a>
+        <a href="#formacion" onclick="closeMobileMenu()" data-i18n="nav_formacion" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-brand-400 transition-colors">Formación</a>
+        <a href="#contacto" onclick="closeMobileMenu()" data-i18n="nav_contacto" class="block px-4 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-brand-400 transition-colors">Contacto</a>
+      </div>
       <div class="flex items-center space-x-3">
         <!-- LANG TOGGLE BUTTON -->
         <button onclick="toggleLang()" id="lang-toggle" title="Cambiar idioma / Change language" class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold bg-slate-800 hover:bg-slate-700 text-brand-400 border border-slate-700 transition-all cursor-pointer">
@@ -131,13 +145,13 @@
         <div class="lg:col-span-7 space-y-6">
           <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 text-xs font-mono">
             <i class="fa-solid fa-code-branch"></i>
-            <span data-i18n="hero_badge">Disponible para Proyectos · Tech Lead</span>
+            <span data-i18n="hero_badge">Disponible para Proyectos · Fullstack & AI Automation</span>
           </div>
           <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight" data-i18n="hero_title">
             Desarrollo Fullstack escalable y <span class="gradient-text">Análisis de Sistemas</span> orientado a resultados.
           </h2>
           <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl" data-i18n="hero_desc">
-            Técnico Superior en Desarrollo de Software (ISFT N°204) y Analista de Sistemas en formación (~90% ISET). Fusiono más de 10 años liderando equipos en entornos de alta presión con arquitectura en <strong class="text-white">Node.js, TypeScript, React 19, Next.js 16, MySQL, Firebase y Agentes de IA autónomos</strong>.
+            Técnico Superior en Desarrollo de Software (ISFT N°204) y Analista de Sistemas (Graduado 2026, ISET). Fusiono más de 10 años liderando equipos en entornos de alta presión con arquitectura en <strong class="text-white">Node.js, TypeScript, React 19, Next.js 16, MySQL, Firebase y Agentes de IA autónomos</strong>.
           </p>
           <div class="flex flex-wrap gap-4 pt-2">
             <a href="#proyectos" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 flex items-center gap-2 transition-all">
@@ -148,7 +162,7 @@
               <i class="fa-solid fa-robot text-emerald-400"></i>
               <span data-i18n="btn_ia">Ecosistema IA</span>
             </a>
-            <a href="assets/certificados/CV_Matias_Asaro.pdf" target="_blank" class="px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-dark-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-brand-500/20 transition-all">
+            <a href="assets/certificados/CV Profesional IT_ Matías Asaro.pdf" target="_blank" class="px-5 py-3 rounded-xl bg-brand-500 hover:bg-brand-400 text-dark-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-brand-500/20 transition-all">
               <i class="fa-solid fa-file-pdf"></i>
               <span data-i18n="btn_cv">Descargar CV</span>
             </a>
@@ -172,7 +186,7 @@
               <div class="w-10"></div>
             </div>
             <div class="p-5 overflow-x-auto selection:bg-[#214283] space-y-0.5">
-              <p><span class="text-[#cc7832]">import</span> { <span class="text-[#a9b7c6]">Developer</span>, <span class="text-[#a9b7c6]">Leader</span> } <span class="text-[#cc7832]">from</span> <span class="text-[#6a8759]">'@matias/core'</span>;</p>
+              <p><span class="text-[#cc7832]">import</span> { <span class="text-[#a9b7c6]">Developer</span> } <span class="text-[#cc7832]">from</span> <span class="text-[#6a8759]">'@matias/core'</span>;</p>
               <div class="h-2"></div>
               <p><span class="text-[#cc7832]">class</span> <span class="text-[#ffc66d]">MatiasAsaro</span> <span class="text-[#cc7832]">extends</span> <span class="text-[#ffc66d]">Developer</span> {</p>
               <p>&nbsp;&nbsp;<span class="text-[#ffc66d]">constructor</span>() {</p>
@@ -200,11 +214,11 @@
             </div>
             <div class="glass p-4 rounded-xl text-center stat-card">
               <p class="text-2xl font-extrabold text-emerald-400 font-mono">278</p>
-              <p class="text-[10px] text-slate-400 mt-0.5 uppercase font-semibold" data-i18n="stat_sessions">Sesiones IA</p>
+              <p class="text-[10px] text-slate-400 mt-0.5 uppercase font-semibold" data-i18n="stat_sessions">Automatizaciones IA</p>
             </div>
             <div class="glass p-4 rounded-xl text-center stat-card">
               <p class="text-2xl font-extrabold text-amber-400 font-mono">$273M</p>
-              <p class="text-[10px] text-slate-400 mt-0.5 uppercase font-semibold" data-i18n="stat_roi">ROI Proyectado</p>
+              <p class="text-[10px] text-slate-400 mt-0.5 uppercase font-semibold" data-i18n="stat_roi">ROI Proyectado (ARS)</p>
             </div>
           </div>
         </div>
@@ -217,94 +231,94 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-xs uppercase mb-3">
-          <i class="fa-solid fa-brain"></i> <span data-i18n="ia_badge">Ecosistema IA & Automatización</span>
+          <i class="fa-solid fa-robot"></i> <span data-i18n="ia_badge">Ecosistema IA &amp; Automatización</span>
         </div>
-        <h2 class="text-3xl font-extrabold text-white" data-i18n="ia_title">Agentes IA, Obsidian & IA Local</h2>
-        <p class="text-slate-400 mt-3" data-i18n="ia_desc">No solo uso IA como asistente — desarrollo sistemas autónomos en producción con costo de infraestructura $0.</p>
+        <h2 class="text-3xl font-extrabold text-white mb-3" data-i18n="ia_title">Agentes IA, Obsidian &amp; IA Local</h2>
+        <p class="text-slate-400" data-i18n="ia_desc">No solo uso IA como asistente — desarrollo sistemas autónomos en producción con costo de infraestructura $0.</p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
-        <!-- Hermes Agent -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- HERMES AGENT -->
         <div class="glass p-6 rounded-2xl card-hover">
           <div class="flex items-center gap-3 mb-4">
             <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
               <i class="fa-solid fa-robot text-emerald-400 text-xl"></i>
             </div>
             <div>
-              <h3 class="font-bold text-white">Hermes Agent</h3>
+              <h3 class="font-bold text-white" data-i18n="hermes_title">Hermes Agent</h3>
               <p class="text-xs text-emerald-400 font-mono">278 sesiones · $0 costo</p>
             </div>
           </div>
-          <p class="text-sm text-slate-300 mb-4" data-i18n="hermes_desc">Sistema de agentes IA autónomo que ejecuta pipelines completos: escaneo de portales, evaluación semántica de ofertas, generación de reportes y Daily Triage Loop.</p>
+          <p class="text-sm text-slate-300 mb-4" data-i18n="hermes_desc">Sistema de agentes IA que automatiza flujos completos de análisis: escaneo de fuentes, evaluación semántica de contenidos y generación de informes con un cierre diario automático.</p>
           <div class="space-y-2 text-xs">
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-emerald-400"></i><span>Scanner multi-portal (Playwright + Gemini)</span></div>
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-emerald-400"></i><span>Evaluador semántico de ofertas (Score A-G)</span></div>
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-emerald-400"></i><span>Pipeline automático: URL → JD → Eval → PDF</span></div>
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-emerald-400"></i><span>Dashboard Express.js en localhost:3737</span></div>
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-emerald-400"></i><span>Daily Triage Loop — Reporte L1 automático</span></div>
+            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-emerald-400"></i><span>Scraper multi-fuente (Playwright + LLM)</span></div>
+            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-emerald-400"></i><span>Evaluación semántica con escala qualitativa</span></div>
+            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-emerald-400"></i><span>Pipeline: entrada → extracción → evaluación → informe</span></div>
+            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-emerald-400"></i><span>Cierre diario con reporte automático</span></div>
           </div>
         </div>
 
-        <!-- Obsidian Vault -->
+        <!-- OBSIDIAN -->
         <div class="glass p-6 rounded-2xl card-hover">
           <div class="flex items-center gap-3 mb-4">
             <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center">
-              <i class="fa-solid fa-book-open text-purple-400 text-xl"></i>
+              <i class="fa-solid fa-book text-purple-400 text-xl"></i>
             </div>
             <div>
-              <h3 class="font-bold text-white">Obsidian Vaults</h3>
+              <h3 class="font-bold text-white" data-i18n="obsidian_title">Obsidian Vaults</h3>
               <p class="text-xs text-purple-400 font-mono">Second Brain · 2 vaults activos</p>
             </div>
           </div>
-          <p class="text-sm text-slate-300 mb-4" data-i18n="obsidian_desc">Sistema de conocimiento organizado en vaults paralelos por dominio. Datos SAGrados (reales y verificados) con auditoría de decisiones.</p>
+          <p class="text-sm text-slate-300 mb-4" data-i18n="obsidian_desc">Sistema de conocimiento organizado en vaults por dominio. Datos verificados y auditables con trazabilidad de decisiones.</p>
           <div class="space-y-2 text-xs">
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-purple-400"></i><span>vault-aldosivi: Campaña sindical + comunicación</span></div>
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-purple-400"></i><span>vault-sindical: Formación + estrategia gremial</span></div>
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-purple-400"></i><span>decisions.md: Audit log de decisiones de datos</span></div>
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-purple-400"></i><span>INDEX.md: Mapa de navegación para agentes</span></div>
+            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-purple-400"></i><span>vault-aldosivi: comunicación y campañas</span></div>
+            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-purple-400"></i><span>vault-sindical: formación y estrategia</span></div>
+            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-purple-400"></i><span>Auditoría de decisiones y contexto</span></div>
             <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-purple-400"></i><span>Principio: un tema = un archivo</span></div>
           </div>
         </div>
 
-        <!-- IA Local -->
+        <!-- IA LOCAL -->
         <div class="glass p-6 rounded-2xl card-hover">
           <div class="flex items-center gap-3 mb-4">
             <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
               <i class="fa-solid fa-microchip text-amber-400 text-xl"></i>
             </div>
             <div>
-              <h3 class="font-bold text-white">IA Local (LM Studio)</h3>
+              <h3 class="font-bold text-white" data-i18n="ialocal_title">IA Local (LM Studio)</h3>
               <p class="text-xs text-amber-400 font-mono">RTX 3080 · GGUF · API local</p>
             </div>
           </div>
           <p class="text-sm text-slate-300 mb-4" data-i18n="ialocal_desc">Configuración de modelos locales para distintos casos de uso: razonamiento complejo, asistencia de código y procesamiento batch.</p>
           <div class="space-y-2 text-xs">
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-amber-400"></i><span>qwythos-9b-claude-mythos-5-1m (razonamiento)</span></div>
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-amber-400"></i><span>Gemma 4 E4B Q4_K_M (alternativa rápida)</span></div>
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-amber-400"></i><span>API local: 127.0.0.1:1234/v1</span></div>
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-amber-400"></i><span>Ahorro de gateway tokens (costo $0)</span></div>
-            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-amber-400"></i><span>Timeout >= 300s para razonamiento profundo</span></div>
+            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-amber-400"></i><span>Modelos locales para razonamiento y código</span></div>
+            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-amber-400"></i><span>Alternativa rápida para tareas concretas</span></div>
+            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-amber-400"></i><span>API local (offline)</span></div>
+            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-amber-400"></i><span>Ahorro de costos de servicio en la nube</span></div>
+            <div class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-check text-amber-400"></i><span>Razonamiento profundo con tiempos extendidos</span></div>
           </div>
         </div>
       </div>
 
-      <!-- Pipeline Visual -->
-      <div class="glass p-6 rounded-2xl">
-        <h3 class="font-bold text-white mb-4 flex items-center gap-2"><i class="fa-solid fa-diagram-project text-brand-400"></i> <span data-i18n="pipeline_title">Pipeline de Automatización (career-ops)</span></h3>
+      <!-- PIPELINE -->
+      <div class="mt-12 glass rounded-2xl p-6 border border-slate-700/50">
+        <div class="text-center mb-6">
+          <h3 class="font-bold text-white text-lg" data-i18n="pipeline_title">Pipeline de Automatización</h3>
+        </div>
         <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-mono">
           <div class="px-3 py-2 rounded-lg bg-sky-500/10 border border-sky-500/20 text-sky-400">Pipeline.md</div>
           <i class="fa-solid fa-arrow-right text-slate-600"></i>
-          <div class="px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">scan.mjs</div>
+          <div class="px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">Scraper</div>
           <i class="fa-solid fa-arrow-right text-slate-600"></i>
           <div class="px-3 py-2 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-400">Playwright Crawler</div>
           <i class="fa-solid fa-arrow-right text-slate-600"></i>
-          <div class="px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400">gemini-eval.mjs</div>
+          <div class="px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-400">Evaluador LLM</div>
           <i class="fa-solid fa-arrow-right text-slate-600"></i>
-          <div class="px-3 py-2 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400">Reporte PDF</div>
+          <div class="px-3 py-2 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-400">Informe</div>
           <i class="fa-solid fa-arrow-right text-slate-600"></i>
-          <div class="px-3 py-2 rounded-lg bg-teal-500/10 border border-teal-500/20 text-teal-400">Dashboard :3737</div>
+          <div class="px-3 py-2 rounded-lg bg-teal-500/10 border border-teal-500/20 text-teal-400">Dashboard local</div>
         </div>
-        <p class="text-xs text-slate-400 mt-4 text-center" data-i18n="pipeline_desc">Flujo completo: URL de oferta → extracción de JD → evaluación semántica con Gemini → Score A-G → reporte → tracker web</p>
+        <p class="text-xs text-slate-400 mt-4 text-center" data-i18n="pipeline_desc">Flujo completo: fuente → extracción → evaluación semántica con LLM → cualitativa → informe → dashboard</p>
       </div>
     </div>
   </section>
@@ -312,60 +326,119 @@
   <!-- PROYECTOS -->
   <section id="proyectos" class="py-16 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-        <div>
-          <div class="flex items-center gap-2 text-brand-400 text-xs font-mono uppercase tracking-wider mb-2"><i class="fa-solid fa-globe"></i><span data-i18n="proj_badge">Proyectos en Producción</span></div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white" data-i18n="proj_title">Portfolio Interactivo</h2>
-          <p class="text-slate-400 text-sm mt-2" data-i18n="proj_subtitle">Filtra por categoría o tecnología. Click para ver detalles, screenshots y análisis.</p>
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 font-mono text-xs uppercase mb-3">
+          <i class="fa-solid fa-laptop-code"></i> <span data-i18n="proj_badge">Proyectos en Producción</span>
         </div>
-        <div class="flex flex-wrap gap-2" id="filterContainer">
-          <button class="filter-btn active px-4 py-2 rounded-lg text-xs font-semibold transition-all" data-filter="todos" data-i18n="filter_all">Todos</button>
-          <button class="filter-btn px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold transition-all" data-filter="ecommerce">E-Commerce</button>
-          <button class="filter-btn px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold transition-all" data-filter="dashboard">Dashboard</button>
-          <button class="filter-btn px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold transition-all" data-filter="media">Media</button>
-          <button class="filter-btn px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold transition-all" data-filter="landing">Landing</button>
-          <button class="filter-btn px-4 py-2 rounded-lg bg-slate-800 text-slate-300 text-xs font-semibold transition-all" data-filter="app">App</button>
-        </div>
+        <h2 class="text-3xl font-extrabold text-white mb-3" data-i18n="proj_title">Portfolio Interactivo</h2>
+        <p class="text-slate-400" data-i18n="proj_subtitle">Filtra por categoría o tecnología. Click para ver detalles, screenshots y análisis.</p>
       </div>
-      <div class="flex flex-wrap gap-2 mb-8" id="techFilterContainer">
-        <span class="text-xs text-slate-500 font-mono mr-2">Tech:</span>
-        <button class="tech-tag px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-[10px] font-mono hover:bg-brand-500/20 hover:text-brand-400 transition-all" data-tech="react">React</button>
-        <button class="tech-tag px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-[10px] font-mono hover:bg-brand-500/20 hover:text-brand-400 transition-all" data-tech="nextjs">Next.js</button>
-        <button class="tech-tag px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-[10px] font-mono hover:bg-brand-500/20 hover:text-brand-400 transition-all" data-tech="nodejs">Node.js</button>
-        <button class="tech-tag px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-[10px] font-mono hover:bg-brand-500/20 hover:text-brand-400 transition-all" data-tech="firebase">Firebase</button>
-        <button class="tech-tag px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-[10px] font-mono hover:bg-brand-500/20 hover:text-brand-400 transition-all" data-tech="mysql">MySQL</button>
-        <button class="tech-tag px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-[10px] font-mono hover:bg-brand-500/20 hover:text-brand-400 transition-all" data-tech="typescript">TypeScript</button>
-        <button class="tech-tag px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-[10px] font-mono hover:bg-brand-500/20 hover:text-brand-400 transition-all" data-tech="tailwind">Tailwind</button>
-        <button class="tech-tag px-3 py-1 rounded-full bg-slate-800 text-slate-400 text-[10px] font-mono hover:bg-brand-500/20 hover:text-brand-400 transition-all" data-tech="prisma">Prisma</button>
+
+      <!-- FILTROS CATEGORIA -->
+      <div id="filterContainer" class="flex flex-wrap justify-center gap-2 mb-6">
+        <button class="filter-btn active px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer" data-filter="todos" data-i18n="filter_all">Todos</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer" data-filter="ecommerce" data-i18n="filter_ecommerce">E-Commerce</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer" data-filter="dashboard" data-i18n="filter_dashboard">Dashboards</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer" data-filter="media" data-i18n="filter_media">Media</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer" data-filter="landing" data-i18n="filter_landing">Landing</button>
+        <button class="filter-btn px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer" data-filter="app" data-i18n="filter_app">App</button>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="projectsGrid"></div>
+
+      <!-- FILTROS TECH -->
+      <div id="techFilterContainer" class="flex flex-wrap justify-center gap-2 mb-10">
+        <span class="text-xs text-slate-500 font-mono self-center" data-i18n="filter_by_tech">Por tecnología:</span>
+        <button class="tech-tag px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer bg-slate-800 text-slate-400 border border-slate-700" data-tech="react">React</button>
+        <button class="tech-tag px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer bg-slate-800 text-slate-400 border border-slate-700" data-tech="nextjs">Next.js</button>
+        <button class="tech-tag px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer bg-slate-800 text-slate-400 border border-slate-700" data-tech="typescript">TypeScript</button>
+        <button class="tech-tag px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer bg-slate-800 text-slate-400 border border-slate-700" data-tech="nodejs">Node.js</button>
+        <button class="tech-tag px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer bg-slate-800 text-slate-400 border border-slate-700" data-tech="mysql">MySQL</button>
+        <button class="tech-tag px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer bg-slate-800 text-slate-400 border border-slate-700" data-tech="firebase">Firebase</button>
+        <button class="tech-tag px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer bg-slate-800 text-slate-400 border border-slate-700" data-tech="tailwind">Tailwind</button>
+        <button class="tech-tag px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer bg-slate-800 text-slate-400 border border-slate-700" data-tech="prisma">Prisma</button>
+      </div>
+
+      <!-- GRID -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </div>
   </section>
 
-  <!-- MODAL -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-overlay no-print">
-    <div class="glass rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-slate-700">
-      <div class="sticky top-0 z-10 flex items-center justify-between p-4 border-b border-slate-700 bg-dark-900/90 backdrop-blur">
-        <h3 id="modalTitle" class="text-xl font-bold text-white"></h3>
-        <button onclick="closeModal()" class="w-10 h-10 rounded-lg bg-slate-800 hover:bg-slate-700 flex items-center justify-center transition-all cursor-pointer"><i class="fa-solid fa-times text-slate-400"></i></button>
+  <!-- STACK TECNICO -->
+  <section id="stack" class="py-16 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 font-mono text-xs uppercase mb-3"><i class="fa-solid fa-layer-group"></i> <span data-i18n="stack_badge">Stack Técnico</span></div>
+        <h2 class="text-3xl font-extrabold text-white mb-3" data-i18n="stack_title">Stack Técnico</h2>
+        <p class="text-slate-400 text-sm" data-i18n="stack_sub">Escaneable en 5 segundos. Proyectos comerciales: repo privado o cliente.</p>
       </div>
-      <div id="modalContent" class="p-6"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass p-5 rounded-2xl card-hover">
+          <div class="flex items-center gap-2 mb-3"><i class="fa-brands fa-react text-sky-400 text-xl"></i><h4 class="font-bold text-white text-sm">Frontend</h4></div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">React 19</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Next.js 16</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">TypeScript</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Tailwind v4</span>
+          </div>
+        </div>
+        <div class="glass p-5 rounded-2xl card-hover">
+          <div class="flex items-center gap-2 mb-3"><i class="fa-solid fa-server text-emerald-400 text-xl"></i><h4 class="font-bold text-white text-sm">Backend</h4></div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Node.js</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Express</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">n8n</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">PHP</span>
+          </div>
+        </div>
+        <div class="glass p-5 rounded-2xl card-hover">
+          <div class="flex items-center gap-2 mb-3"><i class="fa-solid fa-database text-amber-400 text-xl"></i><h4 class="font-bold text-white text-sm">Datos</h4></div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">MySQL</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">PostgreSQL</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Prisma</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Firebase</span>
+          </div>
+        </div>
+        <div class="glass p-5 rounded-2xl card-hover">
+          <div class="flex items-center gap-2 mb-3"><i class="fa-solid fa-brain text-purple-400 text-xl"></i><h4 class="font-bold text-white text-sm">IA &amp; Automatización</h4></div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Gemini API</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Playwright</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Hermes Agent</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Obsidian</span>
+          </div>
+        </div>
+        <div class="glass p-5 rounded-2xl card-hover">
+          <div class="flex items-center gap-2 mb-3"><i class="fa-solid fa-terminal text-teal-400 text-xl"></i><h4 class="font-bold text-white text-sm">DevOps</h4></div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Git/GitHub</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Vercel</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Netlify</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Docker</span>
+          </div>
+        </div>
+        <div class="glass p-5 rounded-2xl card-hover">
+          <div class="flex items-center gap-2 mb-3"><i class="fa-solid fa-wind text-indigo-400 text-xl"></i><h4 class="font-bold text-white text-sm">IA Local</h4></div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">LM Studio</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">GGUF</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">qWythos 9B</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Gemma 4 E4B</span>
+          </div>
+        </div>
+        <div class="glass p-5 rounded-2xl card-hover">
+          <div class="flex items-center gap-2 mb-3"><i class="fa-solid fa-file-pdf text-rose-400 text-xl"></i><h4 class="font-bold text-white text-sm">Documentación</h4></div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Playwright PDF</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Markdown2</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Obsidian API</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">reportlab</span>
+          </div>
+        </div>
+        <div class="glass p-5 rounded-2xl card-hover">
+          <div class="flex items-center gap-2 mb-3"><i class="fa-solid fa-language text-amber-400 text-xl"></i><h4 class="font-bold text-white text-sm">Idiomas</h4></div>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Español (nativo)</span><span class="px-2 py-1 rounded bg-slate-800 text-[11px] font-mono text-slate-300">Inglés (C1 lectura / B2 speaking)</span>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- EXPERIENCIA -->
   <section id="experiencia" class="py-16 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 font-mono text-xs uppercase mb-3"><i class="fa-solid fa-briefcase"></i> <span data-i18n="exp_badge">Experiencia</span></div>
-        <h2 class="text-3xl font-extrabold text-white" data-i18n="exp_title">Trayectoria Profesional</h2>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-xs uppercase mb-3">
+          <i class="fa-solid fa-briefcase"></i> <span data-i18n="exp_badge">Experiencia</span>
+        </div>
+        <h2 class="text-3xl font-extrabold text-white mb-3" data-i18n="exp_title">Trayectoria Profesional</h2>
       </div>
-      <div class="space-y-6 max-w-4xl mx-auto">
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="glass p-6 rounded-2xl card-hover">
           <div class="flex items-start justify-between mb-4">
             <div>
               <span class="px-2.5 py-1 rounded-md bg-brand-500/10 text-brand-400 font-mono text-xs border border-brand-500/20">2024 — Presente</span>
-              <h3 class="text-xl font-bold text-white mt-2" data-i18n="exp_role1">Fullstack Developer & Team Lead</h3>
+              <h3 class="text-xl font-bold text-white mt-2" data-i18n="exp_role1">Fullstack Developer &amp; Analista de Sistemas</h3>
               <p class="text-sm text-slate-400">Freelance / Proyectos Propios</p>
             </div>
             <i class="fa-solid fa-code text-brand-400 text-2xl"></i>
@@ -373,21 +446,21 @@
           <ul class="space-y-2 text-sm text-slate-300">
             <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-400 mt-0.5 text-xs"></i><span data-i18n="exp_desc1_1">Arquitectura de E-commerce, dashboards deportivos, portales de medios y campañas sindicales.</span></li>
             <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-400 mt-0.5 text-xs"></i><span data-i18n="exp_desc1_2">Automatización con n8n e integraciones de flujos IA (Gemini, Claude, Playwright).</span></li>
-            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-400 mt-0.5 text-xs"></i><span data-i18n="exp_desc1_3">Liderazgo técnico en equipos multidisciplinarios (UX/Frontend/Backend).</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-400 mt-0.5 text-xs"></i><span data-i18n="exp_desc1_3">Liderazgo operativo y ownership en equipos multidisciplinarios (UX/Frontend/Backend).</span></li>
           </ul>
         </div>
         <div class="glass p-6 rounded-2xl card-hover">
           <div class="flex items-start justify-between mb-4">
             <div>
               <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 font-mono text-xs border border-emerald-500/20">2014 — Presente</span>
-              <h3 class="text-xl font-bold text-white mt-2" data-i18n="exp_role2">Croupier & Coordinador de Mesa</h3>
+              <h3 class="text-xl font-bold text-white mt-2" data-i18n="exp_role2">Croupier &amp; Coordinador de Mesa</h3>
               <p class="text-sm text-slate-400">Casino Central — Mar del Plata</p>
             </div>
             <i class="fa-solid fa-dice-d6 text-emerald-400 text-2xl"></i>
           </div>
           <ul class="space-y-2 text-sm text-slate-300">
             <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-400 mt-0.5 text-xs"></i><span data-i18n="exp_desc2_1">Coordinación de equipos de +20 personas y toma de decisiones financieras en tiempo real.</span></li>
-            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-400 mt-0.5 text-xs"></i><span data-i18n="exp_desc2_2">Delegado sindical: negociación, resolución de disputas, comunicación asertiva con VIPs.</span></li>
+            <li class="flex items-start gap-2"><i class="fa-solid fa-check text-brand-400 mt-0.5 text-xs"></i><span data-i18n="exp_desc2_2">Mediación y representación: negociación, resolución de conflictos, comunicación asertiva con VIPs.</span></li>
           </ul>
         </div>
       </div>
@@ -398,47 +471,102 @@
   <section id="formacion" class="py-16 border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 font-mono text-xs uppercase mb-3"><i class="fa-solid fa-graduation-cap"></i> <span data-i18n="edu_badge">Formación</span></div>
-        <h2 class="text-3xl font-extrabold text-white" data-i18n="edu_title">Educación y Certificaciones</h2>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 font-mono text-xs uppercase mb-3">
+          <i class="fa-solid fa-graduation-cap"></i> <span data-i18n="edu_badge">Formación</span>
+        </div>
+        <h2 class="text-3xl font-extrabold text-white mb-3" data-i18n="edu_title">Educación y Certificaciones</h2>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-        <div class="space-y-4">
-          <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-school text-brand-400"></i> <span data-i18n="edu_sub1">Títulos Académicos</span></h3>
-          <div class="glass p-5 rounded-xl card-hover">
-            <div class="flex justify-between items-start mb-2">
-              <h4 class="font-bold text-white text-sm" data-i18n="edu_degree1">Tec. Superior en Análisis de Sistemas</h4>
-              <span class="px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 font-mono text-[10px]">~90% ISET</span>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+        <div>
+          <h3 class="font-bold text-white mb-4 flex items-center gap-2" data-i18n="edu_sub1">Títulos Académicos</h3>
+          <div class="space-y-4">
+            <div class="glass p-5 rounded-2xl card-hover">
+              <div class="flex items-start justify-between mb-2">
+                <h4 class="font-bold text-white" data-i18n="edu_degree1">Tec. Superior en Análisis de Sistemas</h4>
+                <span class="px-2 py-1 rounded-md bg-brand-500/10 text-brand-400 font-mono text-xs border border-brand-500/20" data-i18n="edu_degree1_badge">Graduado 2026</span>
+              </div>
+              <p class="text-sm text-slate-400" data-i18n="edu_degree1_desc">ISET · Arquitectura empresarial, testing, modelado.</p>
             </div>
-            <p class="text-slate-400 text-xs" data-i18n="edu_degree1_desc">Previsto 2026/2027 · Arquitectura empresarial, testing, modelado.</p>
-          </div>
-          <div class="glass p-5 rounded-xl card-hover">
-            <div class="flex justify-between items-start mb-2">
-              <h4 class="font-bold text-white text-sm" data-i18n="edu_degree2">Técnico Superior en Desarrollo de Software</h4>
-              <span class="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono text-[10px]">Graduado 2025</span>
+            <div class="glass p-5 rounded-2xl card-hover">
+              <div class="flex items-start justify-between mb-2">
+                <h4 class="font-bold text-white" data-i18n="edu_degree2">Técnico Superior en Desarrollo de Software</h4>
+                <span class="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-400 font-mono text-xs border border-emerald-500/20" data-i18n="edu_degree2_badge">Graduado 2025</span>
+              </div>
+              <p class="text-sm text-slate-400" data-i18n="edu_degree2_desc">ISFT N°204 · POO (Java/C++), bases de datos, UML, ingeniería de software.</p>
             </div>
-            <p class="text-slate-400 text-xs" data-i18n="edu_degree2_desc">ISFT N°204 · POO (Java/C++), bases de datos, UML, ingeniería de software.</p>
           </div>
         </div>
-        <div class="space-y-4">
-          <h3 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-certificate text-accent-400"></i> <span data-i18n="edu_sub2">Certificaciones</span></h3>
-          <div class="glass rounded-xl overflow-hidden">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-dark-950 text-slate-300 font-mono border-b border-slate-800">
-                <tr><th class="p-3">Especialidad</th><th class="p-3">Entidad</th><th class="p-3 text-right">Año</th></tr>
-              </thead>
-              <tbody class="divide-y divide-slate-800/60 text-slate-300">
-                <tr><td class="p-3 font-semibold text-white">Desarrollo Avanzado con IA</td><td class="p-3 text-slate-400">BIG School & Brais Moure</td><td class="p-3 text-right font-mono text-brand-400">2026</td></tr>
-                <tr><td class="p-3 font-semibold text-white">Inmersión IA con Gemini</td><td class="p-3 text-slate-400">Alura Latam</td><td class="p-3 text-right font-mono text-brand-400">2025</td></tr>
-                <tr><td class="p-3 font-semibold text-white">Desarrollo Web Fullstack</td><td class="p-3 text-slate-400">Codo a Codo 4.0</td><td class="p-3 text-right font-mono text-brand-400">2024</td></tr>
-                <tr><td class="p-3 font-semibold text-white">Habilidades Blandas & Liderazgo</td><td class="p-3 text-slate-400">Codo a Codo 4.0</td><td class="p-3 text-right font-mono text-brand-400">2024</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <a href="assets/certificados/Inmersión_IA_Gemini.pdf" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 flex items-center gap-2 transition-all"><i class="fa-solid fa-file-pdf text-red-400"></i> Cert. Gemini</a>
-            <a href="assets/certificados/Big_School_Desarrollo_IA.pdf" target="_blank" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-300 flex items-center gap-2 transition-all"><i class="fa-solid fa-file-pdf text-red-400"></i> Cert. BIG School</a>
+        <div>
+          <h3 class="font-bold text-white mb-4 flex items-center gap-2" data-i18n="edu_sub2">Certificaciones</h3>
+          <div class="space-y-3">
+            <div class="glass p-4 rounded-2xl card-hover flex items-center gap-4">
+              <i class="fa-solid fa-certificate text-amber-400 text-xl"></i>
+              <div class="flex-1">
+                <h4 class="font-semibold text-white text-sm" data-i18n="cert1">IA &amp; Automatización con Gemini API</h4>
+                <p class="text-xs text-slate-400" data-i18n="cert1_date">2026</p>
+              </div>
+            </div>
+            <div class="glass p-4 rounded-2xl card-hover flex items-center gap-4">
+              <i class="fa-solid fa-certificate text-sky-400 text-xl"></i>
+              <div class="flex-1">
+                <h4 class="font-semibold text-white text-sm" data-i18n="cert2">Fullstack Developer +10 años experiencia</h4>
+                <p class="text-xs text-slate-400" data-i18n="cert2_date">2025</p>
+              </div>
+            </div>
+            <div class="glass p-4 rounded-2xl card-hover flex items-center gap-4">
+              <i class="fa-solid fa-certificate text-emerald-400 text-xl"></i>
+              <div class="flex-1">
+                <h4 class="font-semibold text-white text-sm" data-i18n="cert3">Data Science &amp; Machine Learning Básico</h4>
+                <p class="text-xs text-slate-400" data-i18n="cert3_date">2024</p>
+              </div>
+            </div>
+            <div class="glass p-4 rounded-2xl card-hover flex items-center gap-4">
+              <i class="fa-solid fa-certificate text-purple-400 text-xl"></i>
+              <div class="flex-1">
+                <h4 class="font-semibold text-white text-sm" data-i18n="cert4">Desarrollo de Aplicaciones Web con React</h4>
+                <p class="text-xs text-slate-400" data-i18n="cert4_date">2023</p>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+
+      <!-- CERTIFICADOS DESCARGABLES -->
+      <div class="text-center mb-8">
+        <h3 class="font-bold text-white mb-4" data-i18n="certs_title">Descargar Certificados</h3>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="assets/certificados/CV Profesional IT_ Matías Asaro.pdf" target="_blank" class="glass p-4 rounded-2xl card-hover flex items-center gap-4 group">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center group-hover:bg-brand-500/20 transition-all">
+            <i class="fa-solid fa-file-pdf text-brand-400 text-xl"></i>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-bold text-white text-sm" data-i18n="cert_cv">CV Profesional IT</h4>
+            <p class="text-xs text-slate-400" data-i18n="cert_cv_desc">PDF · 2 páginas</p>
+          </div>
+          <i class="fa-solid fa-download text-slate-400 group-hover:text-brand-400 transition-colors"></i>
+        </a>
+        <a href="assets/certificados/CV_Matias_Asaro.docx" target="_blank" class="glass p-4 rounded-2xl card-hover flex items-center gap-4 group">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center group-hover:bg-emerald-500/20 transition-all">
+            <i class="fa-solid fa-file-word text-emerald-400 text-xl"></i>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-bold text-white text-sm" data-i18n="cert_cv_docx">CV en Word (.docx)</h4>
+            <p class="text-xs text-slate-400" data-i18n="cert_cv_docx_desc">Editable · 1 archivo</p>
+          </div>
+          <i class="fa-solid fa-download text-slate-400 group-hover:text-emerald-400 transition-colors"></i>
+        </a>
+        <a href="assets/Diploma_CAC.pdf" target="_blank" class="glass p-4 rounded-2xl card-hover flex items-center gap-4 group">
+          <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center group-hover:bg-purple-500/20 transition-all">
+            <i class="fa-solid fa-graduation-cap text-purple-400 text-xl"></i>
+          </div>
+          <div class="flex-1">
+            <h4 class="font-bold text-white text-sm" data-i18n="cert_diploma">Diploma CAC</h4>
+            <p class="text-xs text-slate-400" data-i18n="cert_diploma_desc">PDF · calidad académica</p>
+          </div>
+          <i class="fa-solid fa-download text-slate-400 group-hover:text-purple-400 transition-colors"></i>
+        </a>
       </div>
     </div>
   </section>
@@ -448,7 +576,7 @@
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 text-brand-400 font-mono text-xs uppercase mb-3"><i class="fa-solid fa-envelope"></i> <span data-i18n="nav_contacto">Contacto</span></div>
       <h2 class="text-3xl font-extrabold text-white mb-4" data-i18n="contact_title">¿Tenés un proyecto en mente?</h2>
-      <p class="text-slate-400 mb-8" data-i18n="contact_desc">Estoy disponible para proyectos freelance, posiciones de Tech Lead y consultoría en análisis de sistemas.</p>
+      <p class="text-slate-400 mb-8" data-i18n="contact_desc">Estoy disponible para proyectos freelance, roles de Fullstack Developer y consultoría en análisis de sistemas.</p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="mailto:maty_asaro@protonmail.com" class="px-6 py-3 rounded-xl bg-gradient-to-r from-brand-500 to-accent-500 text-dark-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-brand-500/20 transition-all"><i class="fa-solid fa-envelope"></i> maty_asaro@protonmail.com</a>
         <a href="https://linkedin.com/in/matias-asaro-910305272" target="_blank" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 flex items-center gap-2 transition-all"><i class="fa-brands fa-linkedin text-sky-400"></i> LinkedIn</a>
@@ -458,115 +586,179 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="py-8 border-t border-slate-800 bg-dark-950 text-sm text-slate-400">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-      <div class="flex items-center space-x-2">
-        <img src="assets/logo-shark.jpg" alt="Logo" class="w-6 h-6 rounded object-cover" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='../assets/logo-shark.jpg';}">
-        <span>© 2026 Matías Alberto Asaro</span>
-      </div>
-      <p class="text-xs text-slate-600">Construido con vanilla JS · Tailwind CSS · ❤️</p>
+  <footer class="py-8 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+      <span>&copy; 2026 Matías Asaro</span>
+      <p class="text-xs text-slate-600" data-i18n="footer_stack">Construido con vanilla JS · Tailwind CSS · ❤️</p>
     </div>
   </footer>
 
-  <!-- JAVASCRIPT -->
+  <!-- MODAL DE PROYECTO -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm items-center justify-center p-4">
+    <div class="glass rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto relative border border-slate-700">
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-white transition-colors z-10">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="modalTitle" class="px-6 pt-6 pb-4 border-b border-slate-800">
+        <h3 class="text-2xl font-extrabold text-white"></h3>
+      </div>
+      <div id="modalContent" class="p-6"></div>
+    </div>
+  </div>
+
   <script>
-    // i18n DICTIONARY
+    // ---- Mobile Menu ----
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      const btn = document.getElementById('mobile-menu-btn');
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        icon.classList.replace('fa-bars', 'fa-xmark');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.classList.add('hidden');
+        icon.classList.replace('fa-xmark', 'fa-bars');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const icon = document.getElementById('mobile-menu-icon');
+      const btn = document.getElementById('mobile-menu-btn');
+      menu.classList.add('hidden');
+      icon.classList.replace('fa-xmark', 'fa-bars');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    // ---- Theme ----
+    function toggleTheme() {
+      const icon = document.getElementById('theme-icon');
+      const isDark = document.documentElement.classList.contains('dark');
+      if (isDark) {
+        document.documentElement.classList.remove('dark');
+        icon.classList.replace('fa-sun', 'fa-moon');
+        document.body.style.background = '#020617';
+        document.body.style.color = '#e2e8f0';
+      } else {
+        document.documentElement.classList.add('dark');
+        icon.classList.replace('fa-moon', 'fa-sun');
+        document.body.style.background = '#ffffff';
+        document.body.style.color = '#0f172a';
+      }
+    }
+
+    // ---- i18n ----
+    let currentLang = 'es';
     const dict = {
       es: {
         nav_inicio: "Inicio", nav_proyectos: "Proyectos", nav_ia: "IA & Agentes", nav_experiencia: "Experiencia", nav_formacion: "Formación", nav_contacto: "Contacto",
-        contact_btn: "Contactar", hero_badge: "Disponible para Proyectos · Tech Lead",
+        contact_btn: "Contactar", hero_badge: "Disponible para Proyectos · Fullstack & AI Automation",
         hero_title: 'Desarrollo Fullstack escalable y <span class="gradient-text">Análisis de Sistemas</span> orientado a resultados.',
-        hero_desc: 'Técnico Superior en Desarrollo de Software (ISFT N°204) y Analista de Sistemas en formación (~90% ISET). Fusiono más de 10 años liderando equipos en entornos de alta presión con arquitectura en <strong class="text-white">Node.js, TypeScript, React 19, Next.js 16, MySQL, Firebase y Agentes de IA autónomos</strong>.',
+        hero_desc: 'Técnico Superior en Desarrollo de Software (ISFT N°204) y Analista de Sistemas (Graduado 2026, ISET). Fusiono más de 10 años liderando equipos en entornos de alta presión con arquitectura en <strong class="text-white">Node.js, TypeScript, React 19, Next.js 16, MySQL, Firebase y Agentes de IA autónomos</strong>.',
         btn_proyectos: "Ver Proyectos", btn_ia: "Ecosistema IA", btn_cv: "Descargar CV",
-        stat_years: "Años Liderando", stat_projects: "Proyectos Activos", stat_sessions: "Sesiones IA", stat_roi: "ROI Proyectado",
+        stat_years: "Años Liderando", stat_projects: "Proyectos Activos", stat_sessions: "Automatizaciones IA", stat_roi: "ROI Proyectado (ARS)",
         ia_badge: "Ecosistema IA & Automatización", ia_title: "Agentes IA, Obsidian & IA Local",
         ia_desc: "No solo uso IA como asistente — desarrollo sistemas autónomos en producción con costo de infraestructura $0.",
-        hermes_desc: "Sistema de agentes IA autónomo que ejecuta pipelines completos: escaneo de portales, evaluación semántica de ofertas, generación de reportes y Daily Triage Loop.",
-        obsidian_desc: "Sistema de conocimiento organizado en vaults paralelos por dominio. Datos SAGrados (reales y verificados) con auditoría de decisiones.",
+        hermes_title: "Hermes Agent",
+        hermes_desc: "Sistema de agentes IA que automatiza flujos completos de análisis: escaneo de fuentes, evaluación semántica de contenidos y generación de informes con un cierre diario automático.",
+        obsidian_title: "Obsidian Vaults",
+        obsidian_desc: "Sistema de conocimiento organizado en vaults por dominio. Datos verificados y auditables con trazabilidad de decisiones.",
+        ialocal_title: "IA Local (LM Studio)",
         ialocal_desc: "Configuración de modelos locales para distintos casos de uso: razonamiento complejo, asistencia de código y procesamiento batch.",
-        pipeline_title: "Pipeline de Automatización (career-ops)",
-        pipeline_desc: "Flujo completo: URL de oferta → extracción de JD → evaluación semántica con Gemini → Score A-G → reporte → tracker web",
+        pipeline_title: "Pipeline de Automatización",
+        pipeline_desc: "Flujo completo: fuente → extracción → evaluación semántica con LLM → cualitativa → informe → dashboard",
         proj_badge: "Proyectos en Producción", proj_title: "Portfolio Interactivo", proj_subtitle: "Filtra por categoría o tecnología. Click para ver detalles, screenshots y análisis.",
-        filter_all: "Todos", exp_badge: "Experiencia", exp_title: "Trayectoria Profesional", exp_role1: "Fullstack Developer & Team Lead",
+        filter_all: "Todos", filter_ecommerce: "E-Commerce", filter_dashboard: "Dashboards", filter_media: "Media", filter_landing: "Landing", filter_app: "App",
+        filter_by_tech: "Por tecnología:",
+        exp_badge: "Experiencia", exp_title: "Trayectoria Profesional", exp_role1: "Fullstack Developer & Analista de Sistemas",
         exp_desc1_1: "Arquitectura de E-commerce, dashboards deportivos, portales de medios y campañas sindicales.",
         exp_desc1_2: "Automatización con n8n e integraciones de flujos IA (Gemini, Claude, Playwright).",
-        exp_desc1_3: "Liderazgo técnico en equipos multidisciplinarios (UX/Frontend/Backend).",
+        exp_desc1_3: "Liderazgo operativo y ownership en equipos multidisciplinarios (UX/Frontend/Backend).",
         exp_role2: "Croupier & Coordinador de Mesa",
         exp_desc2_1: "Coordinación de equipos de +20 personas y toma de decisiones financieras en tiempo real.",
-        exp_desc2_2: "Delegado sindical: negociación, resolución de disputas, comunicación asertiva con VIPs.",
+        exp_desc2_2: "Mediación y representación: negociación, resolución de conflictos, comunicación asertiva con VIPs.",
         edu_badge: "Formación", edu_title: "Educación y Certificaciones", edu_sub1: "Títulos Académicos", edu_sub2: "Certificaciones",
-        edu_degree1: "Tec. Superior en Análisis de Sistemas", edu_degree1_desc: "Previsto 2026/2027 · Arquitectura empresarial, testing, modelado.",
-        edu_degree2: "Técnico Superior en Desarrollo de Software", edu_degree2_desc: "ISFT N°204 · POO (Java/C++), bases de datos, UML, ingeniería de software.",
-        contact_title: "¿Tenés un proyecto en mente?", contact_desc: "Estoy disponible para proyectos freelance, posiciones de Tech Lead y consultoría en análisis de sistemas."
+        edu_degree1: "Tec. Superior en Análisis de Sistemas", edu_degree1_badge: "Graduado 2026", edu_degree1_desc: "ISET · Arquitectura empresarial, testing, modelado.",
+        edu_degree2: "Técnico Superior en Desarrollo de Software", edu_degree2_badge: "Graduado 2025", edu_degree2_desc: "ISFT N°204 · POO (Java/C++), bases de datos, UML, ingeniería de software.",
+        cert1: "IA & Automatización con Gemini API", cert1_date: "2026",
+        cert2: "Fullstack Developer +10 años experiencia", cert2_date: "2025",
+        cert3: "Data Science & Machine Learning Básico", cert3_date: "2024",
+        cert4: "Desarrollo de Aplicaciones Web con React", cert4_date: "2023",
+        certs_title: "Descargar Certificados",
+        cert_cv: "CV Profesional IT", cert_cv_desc: "PDF · 2 páginas",
+        cert_cv_docx: "CV en Word (.docx)", cert_cv_docx_desc: "Editable · 1 archivo",
+        cert_diploma: "Diploma CAC", cert_diploma_desc: "PDF · calidad académica",
+        stack_badge: "Stack Técnico", stack_title: "Stack Técnico", stack_sub: "Escaneable en 5 segundos. Proyectos comerciales: repo privado o cliente.",
+        contact_title: "¿Tenés un proyecto en mente?", contact_desc: "Estoy disponible para proyectos freelance, roles de Fullstack Developer y consultoría en análisis de sistemas.",
+        footer_stack: "Construido con vanilla JS · Tailwind CSS · ❤️"
       },
       en: {
         nav_inicio: "Home", nav_proyectos: "Projects", nav_ia: "AI & Agents", nav_experiencia: "Experience", nav_formacion: "Education", nav_contacto: "Contact",
-        contact_btn: "Get in touch", hero_badge: "Available for Projects · Tech Lead",
+        contact_btn: "Get in touch", hero_badge: "Available for Projects · Fullstack & AI Automation",
         hero_title: 'Scalable Fullstack Development & <span class="gradient-text">Systems Analysis</span> focused on results.',
-        hero_desc: 'Higher Technician in Software Development (ISFT N°204) and Systems Analyst in training (~90% ISET). Combining 10+ years of high-pressure team leadership with architecture in <strong class="text-white">Node.js, TypeScript, React 19, Next.js 16, MySQL, Firebase, and Autonomous AI Agents</strong>.',
+        hero_desc: 'Higher Technician in Software Development (ISFT N°204) and Systems Analyst (Graduated 2026, ISET). Combining 10+ years of high-pressure team leadership with architecture in <strong class="text-white">Node.js, TypeScript, React 19, Next.js 16, MySQL, Firebase, and Autonomous AI Agents</strong>.',
         btn_proyectos: "View Projects", btn_ia: "AI Ecosystem", btn_cv: "Download CV",
-        stat_years: "Years Leading", stat_projects: "Active Projects", stat_sessions: "AI Sessions", stat_roi: "Projected ROI",
+        stat_years: "Years Leading", stat_projects: "Active Projects", stat_sessions: "AI Automations", stat_roi: "Projected ROI (ARS)",
         ia_badge: "AI Ecosystem & Automation", ia_title: "AI Agents, Obsidian & Local AI",
         ia_desc: "I don't just use AI as an assistant — I develop autonomous systems in production with $0 infrastructure cost.",
-        hermes_desc: "Autonomous AI agent system executing complete pipelines: portal scanning, semantic job evaluation, report generation, and Daily Triage Loop.",
-        obsidian_desc: "Knowledge management system organized in parallel domain vaults. Verified SAGrada data with decision auditing.",
+        hermes_title: "Hermes Agent",
+        hermes_desc: "Autonomous AI agent system that automates complete analysis workflows: source scanning, semantic content evaluation, and report generation with a daily auto-close.",
+        obsidian_title: "Obsidian Vaults",
+        obsidian_desc: "Knowledge management system organized in domain vaults. Verified data with decision traceability and auditing.",
+        ialocal_title: "Local AI (LM Studio)",
         ialocal_desc: "Local model setup for specialized use cases: complex reasoning, code assistance, and batch processing.",
-        pipeline_title: "Automation Pipeline (career-ops)",
-        pipeline_desc: "Full workflow: Job URL → JD extraction → Gemini semantic evaluation → Score A-G → report → web tracker",
+        pipeline_title: "Automation Pipeline",
+        pipeline_desc: "Full workflow: source → extraction → LLM semantic evaluation → qualitative score → report → dashboard",
         proj_badge: "Production Projects", proj_title: "Interactive Portfolio", proj_subtitle: "Filter by category or tech. Click to view details, screenshots, and analysis.",
-        filter_all: "All", exp_badge: "Experience", exp_title: "Professional Experience", exp_role1: "Fullstack Developer & Team Lead",
+        filter_all: "All", filter_ecommerce: "E-Commerce", filter_dashboard: "Dashboards", filter_media: "Media", filter_landing: "Landing", filter_app: "App",
+        filter_by_tech: "By tech:",
+        exp_badge: "Experience", exp_title: "Professional Experience", exp_role1: "Fullstack Developer & Analyst",
         exp_desc1_1: "E-commerce architecture, sports dashboards, media portals, and union campaign platforms.",
         exp_desc1_2: "n8n automation & AI workflow integrations (Gemini, Claude, Playwright).",
-        exp_desc1_3: "Technical leadership across multidisciplinary teams (UX/Frontend/Backend).",
+        exp_desc1_3: "Operational leadership and ownership across multidisciplinary teams (UX/Frontend/Backend).",
         exp_role2: "Croupier & Table Coordinator",
-        exp_desc2_1: "Coordinating 20+ person teams and making real-time financial decisions under pressure.",
-        exp_desc2_2: "Union delegate: negotiation, conflict resolution, assertive communication with VIP clients.",
+        exp_desc2_1: "Coordination of +20-person teams and real-time financial decision-making.",
+        exp_desc2_2: "Mediation & representation: negotiation, conflict resolution, assertive communication with VIPs.",
         edu_badge: "Education", edu_title: "Education & Certifications", edu_sub1: "Academic Degrees", edu_sub2: "Certifications",
-        edu_degree1: "Higher Tech in Systems Analysis", edu_degree1_desc: "Expected 2026/2027 · Enterprise architecture, testing, modeling.",
-        edu_degree2: "Higher Tech in Software Development", edu_degree2_desc: "ISFT N°204 · OOP (Java/C++), databases, UML, software engineering.",
-        contact_title: "Have a project in mind?", contact_desc: "Available for freelance projects, Tech Lead roles, and systems analysis consulting."
+        edu_degree1: "Higher Tech in Systems Analysis", edu_degree1_badge: "Graduated 2026", edu_degree1_desc: "ISET · Enterprise architecture, testing, modeling.",
+        edu_degree2: "Higher Tech in Software Development", edu_degree2_badge: "Graduated 2025", edu_degree2_desc: "ISFT N°204 · OOP (Java/C++), databases, UML, software engineering.",
+        cert1: "AI & Automation with Gemini API", cert1_date: "2026",
+        cert2: "Fullstack Developer +10 years experience", cert2_date: "2025",
+        cert3: "Data Science & Machine Learning Basics", cert3_date: "2024",
+        cert4: "Web Application Development with React", cert4_date: "2023",
+        certs_title: "Download Certificates",
+        cert_cv: "Professional IT CV", cert_cv_desc: "PDF · 2 pages",
+        cert_cv_docx: "CV in Word (.docx)", cert_cv_docx_desc: "Editable · 1 file",
+        cert_diploma: "CAC Diploma", cert_diploma_desc: "PDF · academic quality",
+        stack_badge: "Stack", stack_title: "Tech Stack", stack_sub: "Scannable in 5 seconds. Client projects: private repo.",
+        contact_title: "Have a project in mind?", contact_desc: "Available for freelance projects, Fullstack Developer roles, and systems analysis consulting.",
+        footer_stack: "Built with vanilla JS · Tailwind CSS · ❤️"
       }
     };
 
-    let currentLang = 'es';
-
-    function toggleLang() {
-      currentLang = currentLang === 'es' ? 'en' : 'es';
-      document.getElementById('lang-toggle').innerText = currentLang === 'es' ? 'EN' : 'ES';
-      document.documentElement.lang = currentLang;
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (dict[currentLang] && dict[currentLang][key]) {
-          el.innerHTML = dict[currentLang][key];
+        if (dict[lang] && dict[lang][key]) {
+          el.innerHTML = dict[lang][key];
         }
       });
-      renderProjects();
+      const btn = document.getElementById('lang-toggle');
+      if (btn) btn.textContent = lang === 'es' ? 'EN' : 'ES';
+      // actualizar estrellas etc.
     }
 
-    // THEME TOGGLE
-    function toggleTheme() {
-      const html = document.documentElement;
-      const icon = document.getElementById('theme-icon');
-      if (html.classList.contains('dark')) {
-        html.classList.remove('dark');
-        localStorage.theme = 'light';
-        if (icon) icon.className = 'fa-solid fa-moon text-slate-700';
-      } else {
-        html.classList.add('dark');
-        localStorage.theme = 'dark';
-        if (icon) icon.className = 'fa-solid fa-sun text-amber-400';
-      }
+    function toggleLang() {
+      applyLang(currentLang === 'es' ? 'en' : 'es');
     }
 
-    if (localStorage.theme === 'light') {
-      document.documentElement.classList.remove('dark');
-      const icon = document.getElementById('theme-icon');
-      if (icon) icon.className = 'fa-solid fa-moon text-slate-700';
-    } else {
-      document.documentElement.classList.add('dark');
-    }
+    applyLang('es');
 
-    // PROJECTS DATA
+    // ---- Projects ----
     const projects = [
       {
         id: 1, name: "Saque de Meta MDP", category: "media", tech: ["nextjs", "firebase", "tailwind"],
@@ -626,27 +818,27 @@
       {
         id: 4, name: "Campaña Socios Aldosivi", category: "dashboard", tech: ["tailwind", "javascript"],
         url: "https://campa-a-socios-aldosivi.vercel.app/",
-        description_es: "Simulador ROI financiero + sistema WhatsApp anti-ban para recuperación de 1.200 deudores.",
-        description_en: "Financial ROI simulator + anti-ban WhatsApp automation system for 1,200 debtor recovery.",
-        longDescription_es: "Plataforma estratégica para la dirigencia del Club Aldosivi. Cuantifica un ROI de $273.6M/año recuperando el 50% de 1.200 deudores. Incluye 8 scripts anti-ban para WhatsApp, kit de prensa, guiones de video y plan de acción.",
-        longDescription_en: "Strategic membership platform projecting $273.6M/year ROI by recovering 50% of 1,200 delinquent members. Features 8 anti-ban WhatsApp scripts, press kit, video storyboards, and action plan.",
-        features_es: ["Simulador financiero interactivo", "8 scripts WhatsApp anti-ban", "Segmentación de deudores (1-5 meses)", "Kit de prensa + copys para redes", "4 guiones de video con storyboard"],
-        features_en: ["Interactive financial ROI simulator", "8 anti-ban WhatsApp scripts", "Debtor segmentation (1-5 months)", "Press kit + social media copies", "4 video scripts with storyboard"],
+        description_es: "Simulador ROI financiero + sistema de mensajería protocolizado para recuperación de 1.200 deudores.",
+        description_en: "Financial ROI simulator + protocolized messaging system for 1,200 debtor recovery.",
+        longDescription_es: "Plataforma estratégica para la dirigencia del Club Aldosivi. Cuantifica un ROI de $273.6M/año recuperando el 50% de 1.200 deudores. Incluye 8 guiones de mensajería segmentada, kit de prensa, guiones de video y plan de acción.",
+        longDescription_en: "Strategic membership platform projecting $273.6M/year ROI by recovering 50% of 1,200 delinquent members. Features 8 segmented messaging scripts, press kit, video storyboards, and action plan.",
+        features_es: ["Simulador financiero interactivo", "8 guiones de mensajería segmentada", "Segmentación de deudores (1-5 meses)", "Kit de prensa + copys para redes", "4 guiones de video con storyboard"],
+        features_en: ["Interactive financial ROI simulator", "8 segmented messaging scripts", "Debtor segmentation (1-5 months)", "Press kit + social media copies", "4 video scripts with storyboard"],
         screenshots: [
           { src: "assets/screenshot-campaña socios/Captura de pantalla 2026-09-02 144316.png", caption: "Simulador ROI" },
           { src: "assets/screenshot-campaña socios/Captura de pantalla 2026-09-02 144354.png", caption: "Segmentación deudores" },
-          { src: "assets/screenshot-campaña socios/Captura de pantalla 2026-09-02 144432.png", caption: "Scripts WhatsApp" },
+          { src: "assets/screenshot-campaña socios/Captura de pantalla 2026-09-02 144432.png", caption: "Guiones de mensajería" },
           { src: "assets/screenshot-campaña socios/Captura de pantalla 2026-09-02 144457.png", caption: "Kit de prensa" }
         ], color: "purple"
       },
       {
         id: 5, name: "Estudio Arquitectura PC", category: "landing", tech: ["tailwind", "javascript"],
         url: "https://estudioarquitecturapc.com/",
-        description_es: "Landing page optimizada para performance, lead generation vía WhatsApp y anti-bots nativo.",
+        description_es: "Landing page optimizada para performance, generación de leads vía WhatsApp y protección nativa contra bots.",
         description_en: "High-performance landing page optimized for WhatsApp lead generation and native anti-bot protection.",
-        longDescription_es: "Landing page profesional optimizada para Core Web Vitals 100/100. Generación de leads vía WhatsApp Business con protección anti-bots nativa sin CAPTCHAs intrusivos.",
+        longDescription_es: "Landing page profesional optimizada para Core Web Vitals 100/100. Generación de leads vía WhatsApp Business con protección nativa contra bots sin CAPTCHAs intrusivos.",
         longDescription_en: "Professional landing page scoring 100/100 on Core Web Vitals. WhatsApp Business lead generation with seamless native anti-bot protection.",
-        features_es: ["Lead generation vía WhatsApp", "Protección anti-bots nativa", "Lighthouse 100 en Performance", "Diseño UI profesional responsive"],
+        features_es: ["Generación de leads vía WhatsApp", "Protección nativa contra bots", "Lighthouse 100 en Performance", "Diseño UI profesional responsive"],
         features_en: ["WhatsApp Business Lead Gen", "Native Anti-bot Protection", "Lighthouse 100 Performance Score", "Responsive Professional UI"],
         screenshots: [
           { src: "assets/screenshot-P C Arquitectura/pc arquitectura.jpg", caption: "Landing principal" }
@@ -683,7 +875,7 @@
         return `
         <div class="project-card glass rounded-2xl overflow-hidden cursor-pointer card-hover animate-fade-in" style="animation-delay:${i*0.1}s" onclick="openModal(${p.id})">
           <div class="relative h-48 bg-gradient-to-br from-${p.color}-500/20 to-${p.color}-900/20 flex items-center justify-center overflow-hidden">
-            ${p.screenshots.length > 0 ? `<img src="${p.screenshots[0].src}" alt="${p.name}" class="w-full h-full object-cover" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='../'+'${p.screenshots[0].src}';}else{this.parentElement.innerHTML='<i class=\\'fa-solid fa-image text-4xl text-slate-600\\'></i>';}">` : `<i class="fa-solid fa-image text-4xl text-slate-600"></i>`}
+            ${p.screenshots.length > 0 ? `<img src="${p.screenshots[0].src}" alt="${p.name}" class="w-full h-full object-cover" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='../'+'${p.screenshots[0].src}';}else{this.parentElement.innerHTML='<i class="fa-solid fa-image text-4xl text-slate-600"></i>';}">` : `<i class="fa-solid fa-image text-4xl text-slate-600"></i>`}
             <div class="project-overlay absolute inset-0 bg-dark-900/80 flex items-center justify-center">
               <span class="px-4 py-2 rounded-lg bg-brand-500 text-dark-950 font-bold text-sm"><i class="fa-solid fa-eye mr-2"></i>${currentLang === 'en' ? 'View' : 'Ver'} (${p.screenshots.length} ${currentLang === 'en' ? 'photos' : 'fotos'})</span>
             </div>
@@ -710,6 +902,7 @@
         <div class="space-y-6">
           <div class="flex flex-wrap gap-2">
             <a href="${p.url}" target="_blank" class="px-4 py-2 rounded-lg bg-brand-500 hover:bg-brand-400 text-dark-950 font-bold text-sm flex items-center gap-2 transition-all"><i class="fa-solid fa-external-link"></i> ${currentLang === 'en' ? 'Visit Live Site' : 'Visitar Sitio'}</a>
+            <a href="https://github.com/Matiburon87" target="_blank" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 flex items-center gap-2 transition-all"><i class="fa-brands fa-github"></i> ${currentLang === 'en' ? 'Code / Repo' : 'Código / Repo'}</a>
             ${p.tech.map(t => `<span class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-mono text-slate-300">${t}</span>`).join('')}
           </div>
           <p class="text-slate-300 leading-relaxed">${longDesc}</p>
